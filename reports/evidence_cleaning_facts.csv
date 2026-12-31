@@ -1,0 +1,7 @@
+fact,value
+share of matched cancellations more than 14 days after the sale,0.4335
+median days from sale to cancellation,10.7934
+identical repeated lines inside one invoice,11622.0
+revenue in those lines,57298.76
+invoice items listed twice or more with different quantities,10168.0
+invoice items listed twice or more with the same quantity,9942.0

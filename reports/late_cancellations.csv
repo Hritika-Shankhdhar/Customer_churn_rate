@@ -1,0 +1,13 @@
+test_from,customers,pr_auc,roc_auc,brier,late_cancelled_orders,profit_C
+2010-12-14,3131,0.799,0.746,0.281,whole order left out (used),18200.6445
+2011-03-14,2440,0.6927,0.7519,0.2175,whole order left out (used),4147.8585
+2011-06-12,2314,0.6915,0.7454,0.2088,whole order left out (used),7049.0213
+2011-09-10,2236,0.5375,0.7364,0.1882,whole order left out (used),3669.624
+2010-12-14,3175,0.8046,0.753,0.2797,only cancelled items left out,17888.292
+2011-03-14,2490,0.6967,0.7539,0.2183,only cancelled items left out,4378.6762
+2011-06-12,2367,0.6957,0.7489,0.2073,only cancelled items left out,8131.0801
+2011-09-10,2275,0.5425,0.7409,0.1868,only cancelled items left out,3894.4455
+2010-12-14,3176,0.806,0.7533,0.2796,"order kept, cancellation hidden",17979.771
+2011-03-14,2491,0.6952,0.7537,0.2185,"order kept, cancellation hidden",4535.592
+2011-06-12,2367,0.6954,0.7496,0.207,"order kept, cancellation hidden",8094.3098
+2011-09-10,2275,0.5426,0.7406,0.1869,"order kept, cancellation hidden",3932.271

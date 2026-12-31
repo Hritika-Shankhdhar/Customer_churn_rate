@@ -1,0 +1,9 @@
+step,rows,revenue
+Raw file,1067371.0,19287250.568
+Removed: same sale in both sheets (1-9 Dec 2010),-22523.0,-377488.45
+Removed: no customer ID,-235287.0,-2566093.08
+Removed: price is zero,-70.0,0.0
+"Removed: not a product (postage, fees, tests)",-2554.0,-117099.771
+Removed: cancellation rows (refund subtracted from its sale),-18040.0,0.0
+Removed: refunds whose original sale is not in the file,0.0,254245.62
+Clean file,788897.0,16480814.887

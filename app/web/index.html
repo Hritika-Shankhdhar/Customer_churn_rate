@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers worth saving</title>
+<meta name="description" content="Who should a shop spend its win-back budget on? An interactive backtest on real sales data.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="stage">Worth Saving</button>
+  <nav aria-label="Sections">
+    <button data-go="customer">Customers</button>
+    <button data-go="play">Play</button>
+    <button data-go="proof">Proof</button>
+    <button data-go="data">Data</button>
+  </nav>
+</header>
+<main>
+  <section id="stage">
+    <div class="intro">
+      <h1>Don’t chase the customers most likely to leave.</h1>
+      <div>
+        <p class="lede" id="lede"></p>
+        <button class="primary" id="tourStart">Walk me through it</button>
+      </div>
+    </div>
+
+    <div class="policies" id="policies" role="radiogroup" aria-label="Who gets the offer?"></div>
+
+    <div class="board">
+      <div class="field">
+        <div class="fieldhead">
+          <p id="fieldtitle"></p>
+          <label class="switch"><input type="checkbox" id="reveal"><span></span>Show who really left</label>
+        </div>
+        <canvas id="dots" role="img" aria-label="Every customer plotted by chance of leaving and recent spend. The same customers can be looked up below."></canvas>
+        <p class="caption" id="caption" aria-live="polite"></p>
+        <div class="tour" id="tour" hidden>
+          <div><strong id="tourTitle"></strong><p id="tourText"></p></div>
+          <div class="tourbtns"><button id="tourBack">Back</button><button class="primary" id="tourNext">Next</button><button id="tourEnd" aria-label="Close the walkthrough">Close</button></div>
+        </div>
+      </div>
+      <aside class="controls" aria-label="Settings">
+        <div id="sliders"></div>
+        <label class="select">Tested on<select id="window"></select></label>
+        <div class="presets"><p>Try a different world</p>
+          <button data-preset="weak">The offer barely works</button>
+          <button data-preset="tight">Budget cut to £1,000</button>
+          <button data-preset="reset">Back to the start</button>
+        </div>
+      </aside>
+    </div>
+    <div class="panel">
+      <h2>More budget doesn’t mean more profit</h2>
+      <p class="sub">Click the chart to set the budget. Expected value stops by itself when the next customer isn’t worth the cost. The other two keep spending.</p>
+      <div class="chart" id="curve" style="height:340px"></div>
+    </div>
+  </section>
+
+  <section id="customer">
+    <h2>Ask about any customer</h2>
+    <div class="lookup">
+      <form id="search"><label for="cid">Customer ID</label>
+        <div class="row"><input id="cid" inputmode="numeric" autocomplete="off" list="ids"><datalist id="ids"></datalist>
+        <button class="primary">Look up</button><button type="button" id="surprise">Surprise me</button></div>
+        <p id="searchmsg" role="status"></p>
+      </form>
+      <div id="card"></div>
+    </div>
+  </section>
+
+  <section id="play">
+    <h2>Can you beat the model?</h2>
+    <p class="sub">Six real customers. You see what the shop knew on the day. Send a £15 offer or skip, then find out what happened.</p>
+    <div class="game" id="game"></div>
+  </section>
+
+  <section id="proof">
+    <h2>Does it hold up?</h2>
+    <p class="sub">Everything from here down uses the standard settings: a £15 offer, 30% margin, 25% save rate and 10% of customers. The sliders above don’t change it.</p>
+    <div class="panel">
+      <h3>It won in all four time windows</h3>
+      <p class="sub">The model only ever learned from earlier windows. Click one to load it on the map. The first is unusually good because 63% of customers left after Christmas.</p>
+      <div class="chart" id="windowsChart" style="height:340px"></div>
+      <div class="scroll" id="simple"></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>When it says 60%, do 60% leave?</h3>
+        <p class="sub">Final test. The closer to the dashed line, the more honest the percentages.</p>
+        <div class="chart" id="reliability" style="height:360px"></div>
+      </div>
+      <div class="panel">
+        <h3>Model against simple rule</h3>
+        <p class="sub">The rule: the longer since the last order, the more likely they’re gone.</p>
+        <div class="scroll" id="scores"></div>
+        <dl class="terms"><dt>ROC-AUC</dt><dd>How often a leaver is ranked above a stayer. 0.5 is a coin flip.</dd>
+          <dt>PR-AUC</dt><dd>How clean the list of likely leavers is. Compare it with the share who really left.</dd>
+          <dt>Brier</dt><dd>Size of the error. Lower is better.</dd></dl>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>What could go wrong</h3>
+      <div class="risks" id="risks"></div>
+      <h3 class="gap">If the plan’s guesses are wrong</h3>
+      <p class="sub">The same customers get an offer, but the real save rate and margin turn out different. Blue cells lose money.</p>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+      <h3 class="gap">Where the model is weak</h3>
+      <p class="sub">One order says very little about someone’s habits, so scores for one-time buyers are close to a coin flip.</p>
+      <div class="scroll" id="slices"></div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>From a messy file to numbers that add up</h2>
+    <div class="panel">
+      <p class="sub" id="datasub"></p>
+      <div class="scroll" id="clean"></div>
+      <p class="proofline" id="leak"></p>
+      <h3 class="gap">Sales peak before every Christmas</h3>
+      <p class="sub">October to December in orange. December 2011 has only nine days of data.</p>
+      <div class="chart" id="monthly" style="height:280px"></div>
+    </div>
+  </section>
+</main>
+<footer>Data: UCI Online Retail II, Dec 2009 to Dec 2011. Profits are simulated from what customers really did; no offers were sent. The data is in pounds, so the $15 offer in the brief is treated as £15.</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script>const DATA = /*DATA*/null;</script>
+<script>/*POLICY*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

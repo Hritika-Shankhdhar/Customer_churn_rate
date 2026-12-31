@@ -1,0 +1,27 @@
+comparison,feature,psi,ks,p_value
+test vs past,recency_days,0.0198,0.0417,0.0034
+test vs past,orders,0.0056,0.0348,0.0229
+test vs past,spend,0.0082,0.0354,0.0196
+test vs past,spend_90,0.0018,0.0358,0.018
+test vs past,median_order,0.0086,0.0351,0.0216
+test vs past,products,0.0125,0.0474,0.0005
+test vs past,lateness,0.0155,0.0473,0.0005
+test vs past,tenure_days,0.1947,0.0741,0.0
+test vs past,cancel_share,0.0074,0.0358,0.0178
+test vs past,one_order,0.0005,0.0089,0.9984
+test vs past,is_uk,0.0047,0.0199,0.4582
+test vs past,is_wholesale,0.0,0.0026,1.0
+test vs past,churned,0.1157,0.1665,0.0
+Q4 vs rest of year,recency_days,0.027,0.0402,0.0002
+Q4 vs rest of year,orders,0.0061,0.0339,0.0027
+Q4 vs rest of year,spend,0.0064,0.0323,0.0051
+Q4 vs rest of year,spend_90,0.002,0.0345,0.0022
+Q4 vs rest of year,median_order,0.0075,0.0268,0.0327
+Q4 vs rest of year,products,0.0119,0.0497,0.0
+Q4 vs rest of year,lateness,0.0136,0.0285,0.0193
+Q4 vs rest of year,tenure_days,0.2277,0.1262,0.0
+Q4 vs rest of year,cancel_share,0.0007,0.0104,0.9161
+Q4 vs rest of year,one_order,0.0002,0.0051,1.0
+Q4 vs rest of year,is_uk,0.0009,0.0087,0.9815
+Q4 vs rest of year,is_wholesale,0.0,0.0049,1.0
+Q4 vs rest of year,churned,0.1747,0.2057,0.0

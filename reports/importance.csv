@@ -1,0 +1,14 @@
+feature,mean_abs_shap,coefficient
+q4_ahead,0.8124,-0.4317
+orders,0.7813,-1.0208
+spend,0.2536,-0.3233
+lateness,0.2336,0.3203
+tenure_days,0.2311,0.3095
+recency_days,0.1542,-0.1849
+one_order,0.1267,0.1603
+is_wholesale,0.0401,0.0923
+is_uk,0.0359,0.0586
+median_order,0.0289,-0.0369
+products,0.0164,-0.0212
+spend_90,0.0125,-0.017
+cancel_share,0.002,0.0048

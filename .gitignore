@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.claude/
+data/raw/
+data/clean/*.parquet
+# personal notes
+INTERVIEW_GUIDE.md
+node_modules/
+.next/
+app/website/out/
+# added by a VS Code extension, not part of this project
+.github/modernize/
+/package-lock.json

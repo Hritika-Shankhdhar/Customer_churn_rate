@@ -1,0 +1,1459 @@
+{
+ "data_quality": [
+  {
+   "step": "Raw file",
+   "rows": 1067371.0,
+   "revenue": 19287250.568
+  },
+  {
+   "step": "Removed: same sale in both sheets (1-9 Dec 2010)",
+   "rows": -22523.0,
+   "revenue": -377488.45
+  },
+  {
+   "step": "Removed: no customer ID",
+   "rows": -235287.0,
+   "revenue": -2566093.08
+  },
+  {
+   "step": "Removed: price is zero",
+   "rows": -70.0,
+   "revenue": 0.0
+  },
+  {
+   "step": "Removed: not a product (postage, fees, tests)",
+   "rows": -2554.0,
+   "revenue": -117099.771
+  },
+  {
+   "step": "Removed: cancellation rows (refund subtracted from its sale)",
+   "rows": -18040.0,
+   "revenue": 0.0
+  },
+  {
+   "step": "Removed: refunds whose original sale is not in the file",
+   "rows": 0.0,
+   "revenue": 254245.62
+  },
+  {
+   "step": "Clean file",
+   "rows": 788897.0,
+   "revenue": 16480814.887
+  }
+ ],
+ "leakage_check": [
+  {
+   "cutoff": "2010-09-15T00:00:00.000",
+   "window_end": "2010-12-14T00:00:00.000",
+   "customers_compared": 2226,
+   "values_compared": 31164,
+   "values_changed": 0,
+   "values_changed_if_orders_kept": 0,
+   "late_cancelled_orders_left_out": 419,
+   "late_cancellations": 813,
+   "late_cancelled_value": 24245.56
+  },
+  {
+   "cutoff": "2010-12-14T00:00:00.000",
+   "window_end": "2011-03-14T00:00:00.000",
+   "customers_compared": 3131,
+   "values_compared": 43834,
+   "values_changed": 0,
+   "values_changed_if_orders_kept": 0,
+   "late_cancelled_orders_left_out": 513,
+   "late_cancellations": 913,
+   "late_cancelled_value": 16270.47
+  },
+  {
+   "cutoff": "2011-03-14T00:00:00.000",
+   "window_end": "2011-06-12T00:00:00.000",
+   "customers_compared": 2440,
+   "values_compared": 34160,
+   "values_changed": 0,
+   "values_changed_if_orders_kept": 0,
+   "late_cancelled_orders_left_out": 416,
+   "late_cancellations": 799,
+   "late_cancelled_value": 33137.81
+  },
+  {
+   "cutoff": "2011-06-12T00:00:00.000",
+   "window_end": "2011-09-10T00:00:00.000",
+   "customers_compared": 2314,
+   "values_compared": 32396,
+   "values_changed": 0,
+   "values_changed_if_orders_kept": 0,
+   "late_cancelled_orders_left_out": 466,
+   "late_cancellations": 928,
+   "late_cancelled_value": 14896.16
+  },
+  {
+   "cutoff": "2011-09-10T00:00:00.000",
+   "window_end": "2011-12-09T00:00:00.000",
+   "customers_compared": 2236,
+   "values_compared": 31304,
+   "values_changed": 0,
+   "values_changed_if_orders_kept": 0,
+   "late_cancelled_orders_left_out": 422,
+   "late_cancellations": 803,
+   "late_cancelled_value": 14423.9
+  }
+ ],
+ "metrics": [
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "method": "Recency rule",
+   "train_rows": 2226,
+   "customers": 3131,
+   "churn_rate": 0.6286,
+   "pr_auc": 0.7321,
+   "roc_auc": 0.6436,
+   "brier": 0.3158,
+   "ece": 0.2984
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "method": "Logistic model",
+   "train_rows": 2226,
+   "customers": 3131,
+   "churn_rate": 0.6286,
+   "pr_auc": 0.799,
+   "roc_auc": 0.746,
+   "brier": 0.281,
+   "ece": 0.2921
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "method": "Recency rule",
+   "train_rows": 5357,
+   "customers": 2440,
+   "churn_rate": 0.4922,
+   "pr_auc": 0.6024,
+   "roc_auc": 0.6258,
+   "brier": 0.2432,
+   "ece": 0.0572
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "method": "Logistic model",
+   "train_rows": 5357,
+   "customers": 2440,
+   "churn_rate": 0.4922,
+   "pr_auc": 0.6927,
+   "roc_auc": 0.7519,
+   "brier": 0.2175,
+   "ece": 0.1325
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "method": "Recency rule",
+   "train_rows": 7797,
+   "customers": 2314,
+   "churn_rate": 0.4702,
+   "pr_auc": 0.5636,
+   "roc_auc": 0.6135,
+   "brier": 0.2432,
+   "ece": 0.0429
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "method": "Logistic model",
+   "train_rows": 7797,
+   "customers": 2314,
+   "churn_rate": 0.4702,
+   "pr_auc": 0.6915,
+   "roc_auc": 0.7454,
+   "brier": 0.2088,
+   "ece": 0.0785
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "method": "Recency rule",
+   "train_rows": 10111,
+   "customers": 2236,
+   "churn_rate": 0.3292,
+   "pr_auc": 0.404,
+   "roc_auc": 0.5935,
+   "brier": 0.2413,
+   "ece": 0.1596
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "method": "Logistic model",
+   "train_rows": 10111,
+   "customers": 2236,
+   "churn_rate": 0.3292,
+   "pr_auc": 0.5375,
+   "roc_auc": 0.7364,
+   "brier": 0.1882,
+   "ece": 0.024
+  }
+ ],
+ "policies": [
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "budget": 4695.0,
+   "policy": "A",
+   "targeted": 313,
+   "offer_cost": 4695.0,
+   "net_profit": -4695.0,
+   "roi": -1.0,
+   "really_leaving": 0.7668
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "budget": 4695.0,
+   "policy": "B",
+   "targeted": 313,
+   "offer_cost": 4695.0,
+   "net_profit": -539.7945,
+   "roi": -0.115,
+   "really_leaving": 0.8339
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "budget": 4695.0,
+   "policy": "C",
+   "targeted": 313,
+   "offer_cost": 4695.0,
+   "net_profit": 18200.6445,
+   "roi": 3.8766,
+   "really_leaving": 0.5559
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "budget": 4695.0,
+   "policy": "rule_value",
+   "targeted": 313,
+   "offer_cost": 4695.0,
+   "net_profit": 15027.621,
+   "roi": 3.2008,
+   "really_leaving": 0.2812
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "budget": 4695.0,
+   "policy": "top_spenders",
+   "targeted": 313,
+   "offer_cost": 4695.0,
+   "net_profit": 14387.307,
+   "roi": 3.0644,
+   "really_leaving": 0.2588
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "budget": 3660.0,
+   "policy": "A",
+   "targeted": 244,
+   "offer_cost": 3660.0,
+   "net_profit": -3660.0,
+   "roi": -1.0,
+   "really_leaving": 0.668
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "budget": 3660.0,
+   "policy": "B",
+   "targeted": 244,
+   "offer_cost": 3660.0,
+   "net_profit": -2540.6138,
+   "roi": -0.6942,
+   "really_leaving": 0.7213
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "budget": 3660.0,
+   "policy": "C",
+   "targeted": 244,
+   "offer_cost": 3660.0,
+   "net_profit": 4147.8585,
+   "roi": 1.1333,
+   "really_leaving": 0.3893
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "budget": 3660.0,
+   "policy": "rule_value",
+   "targeted": 244,
+   "offer_cost": 3660.0,
+   "net_profit": 2434.458,
+   "roi": 0.6652,
+   "really_leaving": 0.209
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "budget": 3660.0,
+   "policy": "top_spenders",
+   "targeted": 244,
+   "offer_cost": 3660.0,
+   "net_profit": 2025.2692,
+   "roi": 0.5534,
+   "really_leaving": 0.1803
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "budget": 3465.0,
+   "policy": "A",
+   "targeted": 231,
+   "offer_cost": 3465.0,
+   "net_profit": -3465.0,
+   "roi": -1.0,
+   "really_leaving": 0.632
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "budget": 3465.0,
+   "policy": "B",
+   "targeted": 231,
+   "offer_cost": 3465.0,
+   "net_profit": -1352.9145,
+   "roi": -0.3905,
+   "really_leaving": 0.7879
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "budget": 3465.0,
+   "policy": "C",
+   "targeted": 231,
+   "offer_cost": 3465.0,
+   "net_profit": 7049.0213,
+   "roi": 2.0343,
+   "really_leaving": 0.3896
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "budget": 3465.0,
+   "policy": "rule_value",
+   "targeted": 231,
+   "offer_cost": 3465.0,
+   "net_profit": 4333.1903,
+   "roi": 1.2506,
+   "really_leaving": 0.1861
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "budget": 3465.0,
+   "policy": "top_spenders",
+   "targeted": 231,
+   "offer_cost": 3465.0,
+   "net_profit": 4171.4791,
+   "roi": 1.2039,
+   "really_leaving": 0.1732
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "budget": 3345.0,
+   "policy": "A",
+   "targeted": 223,
+   "offer_cost": 3345.0,
+   "net_profit": -3345.0,
+   "roi": -1.0,
+   "really_leaving": 0.4126
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "budget": 3345.0,
+   "policy": "B",
+   "targeted": 223,
+   "offer_cost": 3345.0,
+   "net_profit": -2187.6045,
+   "roi": -0.654,
+   "really_leaving": 0.5964
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "budget": 3345.0,
+   "policy": "C",
+   "targeted": 223,
+   "offer_cost": 3345.0,
+   "net_profit": 3669.624,
+   "roi": 1.097,
+   "really_leaving": 0.3632
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "budget": 3345.0,
+   "policy": "rule_value",
+   "targeted": 223,
+   "offer_cost": 3345.0,
+   "net_profit": 1459.0335,
+   "roi": 0.4362,
+   "really_leaving": 0.1345
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "budget": 3345.0,
+   "policy": "top_spenders",
+   "targeted": 223,
+   "offer_cost": 3345.0,
+   "net_profit": 1261.3597,
+   "roi": 0.3771,
+   "really_leaving": 0.1211
+  }
+ ],
+ "late_cancellations": [
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "customers": 3131,
+   "pr_auc": 0.799,
+   "roc_auc": 0.746,
+   "brier": 0.281,
+   "late_cancelled_orders": "whole order left out (used)",
+   "profit_C": 18200.6445
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "customers": 2440,
+   "pr_auc": 0.6927,
+   "roc_auc": 0.7519,
+   "brier": 0.2175,
+   "late_cancelled_orders": "whole order left out (used)",
+   "profit_C": 4147.8585
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "customers": 2314,
+   "pr_auc": 0.6915,
+   "roc_auc": 0.7454,
+   "brier": 0.2088,
+   "late_cancelled_orders": "whole order left out (used)",
+   "profit_C": 7049.0213
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "customers": 2236,
+   "pr_auc": 0.5375,
+   "roc_auc": 0.7364,
+   "brier": 0.1882,
+   "late_cancelled_orders": "whole order left out (used)",
+   "profit_C": 3669.624
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "customers": 3175,
+   "pr_auc": 0.8046,
+   "roc_auc": 0.753,
+   "brier": 0.2797,
+   "late_cancelled_orders": "only cancelled items left out",
+   "profit_C": 17888.292
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "customers": 2490,
+   "pr_auc": 0.6967,
+   "roc_auc": 0.7539,
+   "brier": 0.2183,
+   "late_cancelled_orders": "only cancelled items left out",
+   "profit_C": 4378.6762
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "customers": 2367,
+   "pr_auc": 0.6957,
+   "roc_auc": 0.7489,
+   "brier": 0.2073,
+   "late_cancelled_orders": "only cancelled items left out",
+   "profit_C": 8131.0801
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "customers": 2275,
+   "pr_auc": 0.5425,
+   "roc_auc": 0.7409,
+   "brier": 0.1868,
+   "late_cancelled_orders": "only cancelled items left out",
+   "profit_C": 3894.4455
+  },
+  {
+   "test_from": "2010-12-14T00:00:00.000",
+   "customers": 3176,
+   "pr_auc": 0.806,
+   "roc_auc": 0.7533,
+   "brier": 0.2796,
+   "late_cancelled_orders": "order kept, cancellation hidden",
+   "profit_C": 17979.771
+  },
+  {
+   "test_from": "2011-03-14T00:00:00.000",
+   "customers": 2491,
+   "pr_auc": 0.6952,
+   "roc_auc": 0.7537,
+   "brier": 0.2185,
+   "late_cancelled_orders": "order kept, cancellation hidden",
+   "profit_C": 4535.592
+  },
+  {
+   "test_from": "2011-06-12T00:00:00.000",
+   "customers": 2367,
+   "pr_auc": 0.6954,
+   "roc_auc": 0.7496,
+   "brier": 0.207,
+   "late_cancelled_orders": "order kept, cancellation hidden",
+   "profit_C": 8094.3098
+  },
+  {
+   "test_from": "2011-09-10T00:00:00.000",
+   "customers": 2275,
+   "pr_auc": 0.5426,
+   "roc_auc": 0.7406,
+   "brier": 0.1869,
+   "late_cancelled_orders": "order kept, cancellation hidden",
+   "profit_C": 3932.271
+  }
+ ],
+ "calibration": [
+  {
+   "calibrated_on": "2010-12-14T00:00:00.000",
+   "tested_on": "2011-03-14T00:00:00.000",
+   "ece_before": 0.1613,
+   "ece_after": 0.131,
+   "brier_before": 0.2346,
+   "brier_after": 0.2196
+  },
+  {
+   "calibrated_on": "2011-03-14T00:00:00.000",
+   "tested_on": "2011-06-12T00:00:00.000",
+   "ece_before": 0.136,
+   "ece_after": 0.0265,
+   "brier_before": 0.2208,
+   "brier_after": 0.2027
+  },
+  {
+   "calibrated_on": "2011-06-12T00:00:00.000",
+   "tested_on": "2011-09-10T00:00:00.000",
+   "ece_before": 0.0159,
+   "ece_after": 0.0602,
+   "brier_before": 0.188,
+   "brier_after": 0.1923
+  }
+ ],
+ "bootstrap": [
+  {
+   "quantity": "A",
+   "low": -3345.0,
+   "median": -3345.0,
+   "high": -3345.0,
+   "share_above_zero": 0.0
+  },
+  {
+   "quantity": "B",
+   "low": -2400.9634,
+   "median": -2184.7102,
+   "high": -1895.1946,
+   "share_above_zero": 0.0
+  },
+  {
+   "quantity": "C",
+   "low": 1924.6152,
+   "median": 3508.8446,
+   "high": 5498.1306,
+   "share_above_zero": 1.0
+  },
+  {
+   "quantity": "rule_value",
+   "low": -188.1899,
+   "median": 1407.9491,
+   "high": 3577.312,
+   "share_above_zero": 0.9545
+  },
+  {
+   "quantity": "top_spenders",
+   "low": -519.2135,
+   "median": 1149.5374,
+   "high": 3258.967,
+   "share_above_zero": 0.8965
+  },
+  {
+   "quantity": "C minus A",
+   "low": 5269.6152,
+   "median": 6853.8446,
+   "high": 8843.1306,
+   "share_above_zero": 1.0
+  },
+  {
+   "quantity": "C minus B",
+   "low": 4076.2939,
+   "median": 5698.8645,
+   "high": 7672.2241,
+   "share_above_zero": 1.0
+  },
+  {
+   "quantity": "C minus rule_value",
+   "low": 1007.3901,
+   "median": 2101.2503,
+   "high": 3166.2117,
+   "share_above_zero": 0.9995
+  },
+  {
+   "quantity": "C minus top_spenders",
+   "low": 1156.3031,
+   "median": 2355.0064,
+   "high": 3472.5977,
+   "share_above_zero": 0.9995
+  }
+ ],
+ "break_even": [
+  {
+   "save_rate": 0.02,
+   "margin": 0.1,
+   "net_profit": -3157.9434
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.15,
+   "net_profit": -3064.415
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.2,
+   "net_profit": -2970.8867
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.25,
+   "net_profit": -2877.3584
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.3,
+   "net_profit": -2783.8301
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.4,
+   "net_profit": -2596.7734
+  },
+  {
+   "save_rate": 0.02,
+   "margin": 0.5,
+   "net_profit": -2409.7168
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.1,
+   "net_profit": -2877.3584
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.15,
+   "net_profit": -2643.5376
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.2,
+   "net_profit": -2409.7168
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.25,
+   "net_profit": -2175.896
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.3,
+   "net_profit": -1942.0752
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.4,
+   "net_profit": -1474.4336
+  },
+  {
+   "save_rate": 0.05,
+   "margin": 0.5,
+   "net_profit": -1006.792
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.1,
+   "net_profit": -2409.7168
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.15,
+   "net_profit": -1942.0752
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.2,
+   "net_profit": -1474.4336
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.25,
+   "net_profit": -1006.792
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.3,
+   "net_profit": -539.1504
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.4,
+   "net_profit": 396.1328
+  },
+  {
+   "save_rate": 0.1,
+   "margin": 0.5,
+   "net_profit": 1331.416
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.1,
+   "net_profit": -1942.0752
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.15,
+   "net_profit": -1240.6128
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.2,
+   "net_profit": -539.1504
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.25,
+   "net_profit": 162.312
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.3,
+   "net_profit": 863.7744
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.4,
+   "net_profit": 2266.6992
+  },
+  {
+   "save_rate": 0.15,
+   "margin": 0.5,
+   "net_profit": 3669.624
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.1,
+   "net_profit": -1474.4336
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.15,
+   "net_profit": -539.1504
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.2,
+   "net_profit": 396.1328
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.25,
+   "net_profit": 1331.416
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.3,
+   "net_profit": 2266.6992
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.4,
+   "net_profit": 4137.2656
+  },
+  {
+   "save_rate": 0.2,
+   "margin": 0.5,
+   "net_profit": 6007.832
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.1,
+   "net_profit": -1006.792
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.15,
+   "net_profit": 162.312
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.2,
+   "net_profit": 1331.416
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.25,
+   "net_profit": 2500.52
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.3,
+   "net_profit": 3669.624
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.4,
+   "net_profit": 6007.832
+  },
+  {
+   "save_rate": 0.25,
+   "margin": 0.5,
+   "net_profit": 8346.04
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.1,
+   "net_profit": -539.1504
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.15,
+   "net_profit": 863.7744
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.2,
+   "net_profit": 2266.6992
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.25,
+   "net_profit": 3669.624
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.3,
+   "net_profit": 5072.5488
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.4,
+   "net_profit": 7878.3984
+  },
+  {
+   "save_rate": 0.3,
+   "margin": 0.5,
+   "net_profit": 10684.248
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.1,
+   "net_profit": 396.1328
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.15,
+   "net_profit": 2266.6992
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.2,
+   "net_profit": 4137.2656
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.25,
+   "net_profit": 6007.832
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.3,
+   "net_profit": 7878.3984
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.4,
+   "net_profit": 11619.5312
+  },
+  {
+   "save_rate": 0.4,
+   "margin": 0.5,
+   "net_profit": 15360.664
+  }
+ ],
+ "drift": [
+  {
+   "comparison": "test vs past",
+   "feature": "recency_days",
+   "psi": 0.0198,
+   "ks": 0.0417,
+   "p_value": 0.0034
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "orders",
+   "psi": 0.0056,
+   "ks": 0.0348,
+   "p_value": 0.0229
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "spend",
+   "psi": 0.0082,
+   "ks": 0.0354,
+   "p_value": 0.0196
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "spend_90",
+   "psi": 0.0018,
+   "ks": 0.0358,
+   "p_value": 0.018
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "median_order",
+   "psi": 0.0086,
+   "ks": 0.0351,
+   "p_value": 0.0216
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "products",
+   "psi": 0.0125,
+   "ks": 0.0474,
+   "p_value": 0.0005
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "lateness",
+   "psi": 0.0155,
+   "ks": 0.0473,
+   "p_value": 0.0005
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "tenure_days",
+   "psi": 0.1947,
+   "ks": 0.0741,
+   "p_value": 0.0
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "cancel_share",
+   "psi": 0.0074,
+   "ks": 0.0358,
+   "p_value": 0.0178
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "one_order",
+   "psi": 0.0005,
+   "ks": 0.0089,
+   "p_value": 0.9984
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "is_uk",
+   "psi": 0.0047,
+   "ks": 0.0199,
+   "p_value": 0.4582
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "is_wholesale",
+   "psi": 0.0,
+   "ks": 0.0026,
+   "p_value": 1.0
+  },
+  {
+   "comparison": "test vs past",
+   "feature": "churned",
+   "psi": 0.1157,
+   "ks": 0.1665,
+   "p_value": 0.0
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "recency_days",
+   "psi": 0.027,
+   "ks": 0.0402,
+   "p_value": 0.0002
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "orders",
+   "psi": 0.0061,
+   "ks": 0.0339,
+   "p_value": 0.0027
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "spend",
+   "psi": 0.0064,
+   "ks": 0.0323,
+   "p_value": 0.0051
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "spend_90",
+   "psi": 0.002,
+   "ks": 0.0345,
+   "p_value": 0.0022
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "median_order",
+   "psi": 0.0075,
+   "ks": 0.0268,
+   "p_value": 0.0327
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "products",
+   "psi": 0.0119,
+   "ks": 0.0497,
+   "p_value": 0.0
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "lateness",
+   "psi": 0.0136,
+   "ks": 0.0285,
+   "p_value": 0.0193
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "tenure_days",
+   "psi": 0.2277,
+   "ks": 0.1262,
+   "p_value": 0.0
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "cancel_share",
+   "psi": 0.0007,
+   "ks": 0.0104,
+   "p_value": 0.9161
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "one_order",
+   "psi": 0.0002,
+   "ks": 0.0051,
+   "p_value": 1.0
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "is_uk",
+   "psi": 0.0009,
+   "ks": 0.0087,
+   "p_value": 0.9815
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "is_wholesale",
+   "psi": 0.0,
+   "ks": 0.0049,
+   "p_value": 1.0
+  },
+  {
+   "comparison": "Q4 vs rest of year",
+   "feature": "churned",
+   "psi": 0.1747,
+   "ks": 0.2057,
+   "p_value": 0.0
+  }
+ ],
+ "slices": [
+  {
+   "slice": "Wholesale",
+   "customers": 111,
+   "churn_rate": 0.2162,
+   "mean_predicted": 0.2184,
+   "pr_auc": 0.5125,
+   "roc_auc": 0.8151,
+   "brier": 0.1339,
+   "targeted_by_C": 65,
+   "profit_C": 2254.0567
+  },
+  {
+   "slice": "Retail",
+   "customers": 2125,
+   "churn_rate": 0.3351,
+   "mean_predicted": 0.3488,
+   "pr_auc": 0.5393,
+   "roc_auc": 0.7313,
+   "brier": 0.191,
+   "targeted_by_C": 158,
+   "profit_C": 1415.5672
+  },
+  {
+   "slice": "One order",
+   "customers": 433,
+   "churn_rate": 0.5589,
+   "mean_predicted": 0.5644,
+   "pr_auc": 0.6088,
+   "roc_auc": 0.5616,
+   "brier": 0.2447,
+   "targeted_by_C": 84,
+   "profit_C": 2078.217
+  },
+  {
+   "slice": "Repeat",
+   "customers": 1803,
+   "churn_rate": 0.274,
+   "mean_predicted": 0.2889,
+   "pr_auc": 0.4644,
+   "roc_auc": 0.7255,
+   "brier": 0.1746,
+   "targeted_by_C": 139,
+   "profit_C": 1591.407
+  },
+  {
+   "slice": "UK",
+   "customers": 2006,
+   "churn_rate": 0.3325,
+   "mean_predicted": 0.348,
+   "pr_auc": 0.5425,
+   "roc_auc": 0.7374,
+   "brier": 0.1888,
+   "targeted_by_C": 172,
+   "profit_C": 2499.3427
+  },
+  {
+   "slice": "International",
+   "customers": 230,
+   "churn_rate": 0.3,
+   "mean_predicted": 0.2922,
+   "pr_auc": 0.4946,
+   "roc_auc": 0.7275,
+   "brier": 0.1828,
+   "targeted_by_C": 51,
+   "profit_C": 1170.2812
+  }
+ ],
+ "importance": [
+  {
+   "feature": "q4_ahead",
+   "mean_abs_shap": 0.8124,
+   "coefficient": -0.4317
+  },
+  {
+   "feature": "orders",
+   "mean_abs_shap": 0.7813,
+   "coefficient": -1.0208
+  },
+  {
+   "feature": "spend",
+   "mean_abs_shap": 0.2536,
+   "coefficient": -0.3233
+  },
+  {
+   "feature": "lateness",
+   "mean_abs_shap": 0.2336,
+   "coefficient": 0.3203
+  },
+  {
+   "feature": "tenure_days",
+   "mean_abs_shap": 0.2311,
+   "coefficient": 0.3095
+  },
+  {
+   "feature": "recency_days",
+   "mean_abs_shap": 0.1542,
+   "coefficient": -0.1849
+  },
+  {
+   "feature": "one_order",
+   "mean_abs_shap": 0.1267,
+   "coefficient": 0.1603
+  },
+  {
+   "feature": "is_wholesale",
+   "mean_abs_shap": 0.0401,
+   "coefficient": 0.0923
+  },
+  {
+   "feature": "is_uk",
+   "mean_abs_shap": 0.0359,
+   "coefficient": 0.0586
+  },
+  {
+   "feature": "median_order",
+   "mean_abs_shap": 0.0289,
+   "coefficient": -0.0369
+  },
+  {
+   "feature": "products",
+   "mean_abs_shap": 0.0164,
+   "coefficient": -0.0212
+  },
+  {
+   "feature": "spend_90",
+   "mean_abs_shap": 0.0125,
+   "coefficient": -0.017
+  },
+  {
+   "feature": "cancel_share",
+   "mean_abs_shap": 0.002,
+   "coefficient": 0.0048
+  }
+ ],
+ "monthly_revenue": [
+  {
+   "month": "2009-12",
+   "net": 668536.0
+  },
+  {
+   "month": "2010-01",
+   "net": 529873.0
+  },
+  {
+   "month": "2010-02",
+   "net": 489838.0
+  },
+  {
+   "month": "2010-03",
+   "net": 654384.0
+  },
+  {
+   "month": "2010-04",
+   "net": 576604.0
+  },
+  {
+   "month": "2010-05",
+   "net": 574778.0
+  },
+  {
+   "month": "2010-06",
+   "net": 609453.0
+  },
+  {
+   "month": "2010-07",
+   "net": 568913.0
+  },
+  {
+   "month": "2010-08",
+   "net": 575968.0
+  },
+  {
+   "month": "2010-09",
+   "net": 789999.0
+  },
+  {
+   "month": "2010-10",
+   "net": 988482.0
+  },
+  {
+   "month": "2010-11",
+   "net": 1140322.0
+  },
+  {
+   "month": "2010-12",
+   "net": 552882.0
+  },
+  {
+   "month": "2011-01",
+   "net": 455627.0
+  },
+  {
+   "month": "2011-02",
+   "net": 436897.0
+  },
+  {
+   "month": "2011-03",
+   "net": 577306.0
+  },
+  {
+   "month": "2011-04",
+   "net": 454629.0
+  },
+  {
+   "month": "2011-05",
+   "net": 649980.0
+  },
+  {
+   "month": "2011-06",
+   "net": 601921.0
+  },
+  {
+   "month": "2011-07",
+   "net": 582364.0
+  },
+  {
+   "month": "2011-08",
+   "net": 617769.0
+  },
+  {
+   "month": "2011-09",
+   "net": 930104.0
+  },
+  {
+   "month": "2011-10",
+   "net": 982337.0
+  },
+  {
+   "month": "2011-11",
+   "net": 1127815.0
+  },
+  {
+   "month": "2011-12",
+   "net": 344031.0
+  }
+ ],
+ "reliability": [
+  {
+   "bin": 0,
+   "predicted": 0.3137,
+   "actual": 0.2321,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 1,
+   "predicted": 0.3812,
+   "actual": 0.2232,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 2,
+   "predicted": 0.4256,
+   "actual": 0.2825,
+   "n": 223,
+   "method": "rule"
+  },
+  {
+   "bin": 3,
+   "predicted": 0.4536,
+   "actual": 0.2723,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 4,
+   "predicted": 0.4901,
+   "actual": 0.2915,
+   "n": 223,
+   "method": "rule"
+  },
+  {
+   "bin": 5,
+   "predicted": 0.4986,
+   "actual": 0.3482,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 6,
+   "predicted": 0.5353,
+   "actual": 0.3677,
+   "n": 223,
+   "method": "rule"
+  },
+  {
+   "bin": 7,
+   "predicted": 0.5803,
+   "actual": 0.3839,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 8,
+   "predicted": 0.5834,
+   "actual": 0.426,
+   "n": 223,
+   "method": "rule"
+  },
+  {
+   "bin": 9,
+   "predicted": 0.6259,
+   "actual": 0.4643,
+   "n": 224,
+   "method": "rule"
+  },
+  {
+   "bin": 0,
+   "predicted": 0.0505,
+   "actual": 0.0402,
+   "n": 224,
+   "method": "model"
+  },
+  {
+   "bin": 1,
+   "predicted": 0.1256,
+   "actual": 0.0714,
+   "n": 224,
+   "method": "model"
+  },
+  {
+   "bin": 2,
+   "predicted": 0.1933,
+   "actual": 0.1794,
+   "n": 223,
+   "method": "model"
+  },
+  {
+   "bin": 3,
+   "predicted": 0.2557,
+   "actual": 0.2589,
+   "n": 224,
+   "method": "model"
+  },
+  {
+   "bin": 4,
+   "predicted": 0.3178,
+   "actual": 0.3408,
+   "n": 223,
+   "method": "model"
+  },
+  {
+   "bin": 5,
+   "predicted": 0.3739,
+   "actual": 0.3571,
+   "n": 224,
+   "method": "model"
+  },
+  {
+   "bin": 6,
+   "predicted": 0.4273,
+   "actual": 0.4395,
+   "n": 223,
+   "method": "model"
+  },
+  {
+   "bin": 7,
+   "predicted": 0.4825,
+   "actual": 0.442,
+   "n": 224,
+   "method": "model"
+  },
+  {
+   "bin": 8,
+   "predicted": 0.5488,
+   "actual": 0.565,
+   "n": 223,
+   "method": "model"
+  },
+  {
+   "bin": 9,
+   "predicted": 0.648,
+   "actual": 0.5982,
+   "n": 224,
+   "method": "model"
+  }
+ ],
+ "facts": {
+  "raw_rows": 1067371,
+  "clean_rows": 788897,
+  "customers": 5868,
+  "wholesale_customers": 234,
+  "wholesale_share": 0.3809,
+  "multi_country": 12,
+  "budget": 3345.0,
+  "budget_share": 0.1,
+  "horizon_days": 90,
+  "concentration": {
+   "break_even_save_rate": 0.1192,
+   "net_profit": 3669.624,
+   "top_1": 547.4662,
+   "top_5": 1564.434,
+   "without_top_5": 2105.19,
+   "offers_that_paid": 81.0,
+   "offers": 223.0
+  }
+ }
+}
